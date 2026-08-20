@@ -1,0 +1,11 @@
+node_modules/
+.env
+uploads/reports/*
+uploads/prescriptions/*
+uploads/xrays/*
+uploads/bills/*
+uploads/gallery/*
+uploads/doctors/*
+uploads/services/*
+!uploads/**/.gitkeep
+npm-debug.log
