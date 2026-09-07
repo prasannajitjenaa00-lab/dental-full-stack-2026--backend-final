@@ -120,6 +120,7 @@ const getPatientOverview = asyncHandler(async (req, res) => {
       if (!toothChart[t.toothNumber]) {
         toothChart[t.toothNumber] = {
           condition: t.condition,
+          surfaces: t.surfaces || {},
           treatment: t.treatment,
           lastVisit: rec.visitDate,
           recessionBuccal: t.recessionBuccal || "",
@@ -181,6 +182,7 @@ const getPatientOverview = asyncHandler(async (req, res) => {
           toothNumber: t.toothNumber,
           toothName: getToothName(t.toothNumber),
           condition: t.condition,
+          surfaces: t.surfaces || {},
           diagnosis: t.diagnosis,
           treatment: t.treatment,
           treatmentStatus: t.treatmentStatus,
@@ -481,7 +483,11 @@ const getAllDentalRecords = asyncHandler(async (req, res) => {
   }
 
   if (status) {
-    query.treatmentStatus = status;
+    if (status === "ongoing" || status === "in_progress") {
+      query.treatmentStatus = { $in: ["ongoing", "in_progress"] };
+    } else {
+      query.treatmentStatus = status;
+    }
   }
 
   if (startDate || endDate) {

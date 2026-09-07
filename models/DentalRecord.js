@@ -23,6 +23,7 @@ const toothEntrySchema = new mongoose.Schema(
     treatment: { type: String, trim: true, default: "" }, // treatment performed
     treatmentStatus: { type: String, enum: VISIT_STATUSES, default: "completed" },
     notes: { type: String, trim: true, default: "" },
+    surfaces: { type: mongoose.Schema.Types.Mixed, default: {} },
     recessionBuccal: { type: String, trim: true, default: "" },
     pocketDepthBuccal: { type: String, trim: true, default: "" },
     mobilityBuccal: { type: String, trim: true, default: "" },
